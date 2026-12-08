@@ -1,0 +1,48 @@
+PAKET GOOGLE SEARCH CONSOLE — KENZ
+==================================
+
+Domain utama yang digunakan:
+https://www.kenziesuryapratama.web.id/
+
+ISI PAKET
+---------
+1. index.html  : halaman portofolio (sudah ditambahkan canonical URL).
+2. sitemap.xml : sitemap XML untuk halaman utama portofolio satu halaman.
+3. robots.txt  : mengizinkan crawler mengakses situs dan menunjuk ke sitemap.
+
+CARA MEMASANG DI VERCEL
+-----------------------
+1. Ekstrak ZIP ini.
+2. Letakkan index.html, sitemap.xml, dan robots.txt pada direktori root deploy yang sama.
+   Untuk situs HTML statis, ketiganya harus berada sejajar dengan index.html.
+3. Deploy ulang proyek ke Vercel.
+4. Pastikan alamat berikut dapat dibuka tanpa login:
+   https://www.kenziesuryapratama.web.id/
+   https://www.kenziesuryapratama.web.id/robots.txt
+   https://www.kenziesuryapratama.web.id/sitemap.xml
+
+CARA MENGHUBUNGKAN DENGAN GOOGLE SEARCH CONSOLE
+------------------------------------------------
+A. Tambahkan properti URL-prefix:
+   https://www.kenziesuryapratama.web.id/
+
+B. Verifikasi kepemilikan situs.
+   - Jika memilih metode HTML file, download file verifikasi yang diberikan oleh Google Search Console.
+   - Upload file itu ke root deploy Vercel, sejajar dengan index.html.
+   - Jangan mengubah nama maupun isi file verifikasi Google. File tersebut unik untuk properti/akunmu;
+     paket ini sengaja tidak membuat file verifikasi palsu.
+   - Buka URL file verifikasi di browser untuk memastikan file dapat diakses, lalu klik Verify di Search Console.
+   - Metode upload HTML file berlaku untuk properti URL-prefix, bukan properti Domain.
+   - Untuk properti Domain, gunakan verifikasi DNS TXT sesuai instruksi Search Console.
+
+C. Setelah properti terverifikasi, buka menu Sitemaps di Search Console.
+   Masukkan: sitemap.xml
+   Lalu klik Submit. Sitemap perlu berada di situs terlebih dahulu; sitemap tidak diunggah sebagai lampiran
+   langsung ke Google. Pengiriman sitemap adalah sinyal untuk crawling, bukan jaminan halaman langsung terindeks.
+
+CATATAN
+-------
+- Situs ini adalah portofolio satu halaman. Karena itu sitemap hanya memuat URL utama.
+- Bagian seperti Profil, Karya, dan Kontak merupakan bagian/anchor dalam halaman yang sama, bukan URL halaman terpisah.
+- Sitemap ini tidak memasukkan domain demo 3D SMANSA karena demo tersebut berada di domain lain.
+- Jika domain utama atau struktur URL berubah, perbarui canonical, sitemap.xml, dan robots.txt agar konsisten.
