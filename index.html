@@ -335,26 +335,11 @@ img {
   transform: scale(1);
   filter: blur(0);
 }
-#intro.leaving {
-  z-index: 60;
-  opacity: 0;
-  transform: scale(1.075);
-  filter: blur(10px);
-  pointer-events: none;
-}
-#intro.leaving .intro-center,#intro.leaving .intro-top,#intro.leaving .intro-bottom {
-  opacity: 0;
-  transition: opacity .48s var(--ease),transform .72s var(--ease);
-}
-#intro.leaving .intro-center {
-  transform: translate(-50%,-58%) scale(1.04);
-}
-#intro.leaving .intro-top {
-  transform: translate(-50%,-15px);
-}
-#intro.leaving .intro-bottom {
-  transform: translateY(16px);
-}
+
+#intro.leaving .intro-center,#intro.leaving .intro-top,
+
+
+
 #intro .scene-svg {
   position: absolute;
   inset: 0;
@@ -546,20 +531,9 @@ img {
   }
 }
 /* main reveal stays behind the cinematic intro */
-#site {
-  opacity: 0;
-  transform: translateY(16px) scale(.995);
-  transition: opacity 1.25s var(--ease),transform 1.45s var(--ease);
-  visibility: hidden;
-}
-body.ready #site {
-  opacity: 1;
-  transform: none;
-  visibility: visible;
-}
-body.ready #intro {
-  pointer-events: none;
-}
+
+
+
 .nav {
   position: fixed;
   z-index: 90;
@@ -580,9 +554,7 @@ body.ready #intro {
   opacity: 0;
   transition: opacity .8s .3s,top .35s,padding .35s,border-radius .35s;
 }
-body.ready .nav {
-  opacity: 1;
-}
+
 .nav.scrolled {
   top: 10px;
   padding-top: 8px;
@@ -2680,12 +2652,7 @@ body.calm *,body.calm *:before,body.calm *:after {
   background: #090a10;
   color: #f5f2ed;
 }
-#intro.leaving {
-  opacity: 0;
-  transform: scale(1.035);
-  filter: blur(8px);
-  pointer-events: none;
-}
+
 .intro-opening {
   position: absolute;
   inset: 0;
@@ -3669,20 +3636,9 @@ body.calm *,body.calm *:before,body.calm *:after {
   transform: translateY(15px);
   pointer-events: none;
 }
-#site {
-  opacity: 0;
-  transform: translateY(10px) scale(.998);
-  transition: opacity 1.65s cubic-bezier(.22,1,.36,1),transform 1.85s cubic-bezier(.22,1,.36,1);
-  visibility: hidden;
-}
-body.ready #site {
-  opacity: 1;
-  transform: none;
-  visibility: visible;
-}
-body.ready #intro {
-  pointer-events: none;
-}
+
+
+
 @media (max-width:760px) {
   .opening-meta,.opening-index {
     left: 18px;
@@ -5783,11 +5739,7 @@ body.focus-mode .faq-item p {
   .contact-quick-actions {
     display: none !important;
   }
-  #site {
-    visibility: visible !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
+  
   .section,
   .intro-band,
   .contact-section {
@@ -5928,7 +5880,7 @@ body {
   transition: opacity .7s .12s, transform .7s var(--ease);
   font-size: 10px;
 }
-body.ready .mac-menubar { opacity: 1; transform: none; }
+
 .mac-menu-left,.mac-menu-right,.mac-menu-items { display: flex; align-items: center; gap: 17px; }
 .mac-menu-brand {
   display: inline-flex;
@@ -8577,8 +8529,8 @@ h1, h2, h3, h4, p, li, figcaption { overflow-wrap: break-word; }
 
 /* Transisi keluar: tanpa blur/scale supaya teks intro tidak "menggandakan" judul hero */
 #intro.finale-mode .intro-world, #intro.world-mode .intro-opening, #intro.finale-mode .intro-opening { filter: none; transform: none; }
-#intro.leaving { transform: none !important; filter: none !important; transition: opacity .75s ease !important; }
-#intro.leaving .finale-content, #intro.leaving .finale-bottom, #intro.leaving .finale-orbit { opacity: 0 !important; transition: opacity .3s ease !important; }
+
+
 
 /* ---------- HERO: foto tidak lagi menimpa teks di layar kecil ---------- */
 @media (max-width: 760px) {
@@ -8604,8 +8556,8 @@ h1, h2, h3, h4, p, li, figcaption { overflow-wrap: break-word; }
    KENZ v33 — transisi sinematik, canvas ambient, fitur interaktif baru
    ========================================================================== */
 /* Intro -> Hero: iris/aperture reveal (clip-path), tanpa blur & tanpa teks ganda */
-#intro { clip-path: circle(150% at 50% 52%); }
-#intro.leaving { clip-path: circle(0% at 50% 52%) !important; opacity: 1 !important; transition: clip-path 1.05s cubic-bezier(.76, 0, .24, 1) !important; }
+
+
 
 /* Canvas ambient menggantikan blur CSS berlapis */
 #kenzWallpaper > span, #kenzWallpaper::before, #kenzWallpaper::after { display: none !important; }
@@ -8685,6 +8637,81 @@ body.calm #controlOverlay.open > *, body.calm #commandOverlay.open > *, body.cal
   #controlOverlay > *, #commandOverlay > *, #detailOverlay > * { max-height: calc(100dvh - 20px); overflow: auto; }
 }
 @media (pointer: coarse) { .atmo-switch button, .lab-shapes button { padding: 10px 12px; } }
+
+/* ==========================================================================
+   KENZ v34 — "Camera Aperture Handoff" (menggantikan rule intro/site lama)
+   Easing: --ease micro · --ease-reveal reveal · --ease-iris tirai/iris
+   ========================================================================== */
+:root { --ease: cubic-bezier(.22, 1, .36, 1); --ease-reveal: cubic-bezier(.16, 1, .3, 1); --ease-iris: cubic-bezier(.76, 0, .24, 1); }
+html { scrollbar-gutter: stable; }
+
+/* #site: pre-mount di bawah intro (tanpa layout jump) */
+#site { opacity: 1; transform: none; visibility: hidden; }
+body.premount #site, body.ready #site { visibility: visible; }
+body.premount:not(.ready) #site { pointer-events: none; }
+
+/* Progress: transform, bukan width */
+.intro-progress-track span { width: 100%; transform: scaleX(0); transform-origin: 0 50%; transition: none; }
+
+/* Fase 2 -> 3: empat jendela meluncur keluar serentak */
+@keyframes kWinOut { to { opacity: 0; scale: .9; translate: 0 -18px; } }
+#intro.finale-mode .intro-window { animation: kWinOut .45s var(--ease) forwards !important; }
+
+/* Fase 3 -> site: aperture iris */
+#intro { clip-path: circle(150% at 50% 50%); }
+#intro.leaving { z-index: 60; pointer-events: none; clip-path: circle(0% at 50% 50%); transition: clip-path var(--iris, 950ms) var(--ease-iris); }
+#intro.releasing .intro-finale { opacity: 0; translate: 0 -14px; transition: opacity .3s var(--ease), translate .3s var(--ease); }
+#intro.skipping { background: #090a10; }
+#intro.skipping .intro-opening, #intro.skipping .intro-world, #intro.skipping .intro-finale { opacity: 0; transition: opacity .22s var(--ease); }
+#intro.fadeout { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+body.ready #intro { pointer-events: none; }
+.k-aperture-ring { position: fixed; z-index: 1001; left: 50%; top: 50%; width: var(--ring-d, 300vmax); height: var(--ring-d, 300vmax);
+  margin: calc(var(--ring-d, 300vmax) / -2) 0 0 calc(var(--ring-d, 300vmax) / -2); border-radius: 50%; border: 1.5px solid rgba(255, 190, 150, .6);
+  pointer-events: none; opacity: 0; transform: scale(1); }
+.k-aperture-ring.go { animation: kRing var(--iris, 950ms) var(--ease-iris) forwards; }
+@keyframes kRing { from { transform: scale(1); opacity: .85; } to { transform: scale(0); opacity: 0; } }
+body.k-wc #intro, body.k-wc .k-aperture-ring { will-change: clip-path, transform, opacity; }
+
+/* Hero stagger (aktif hanya bila JS berjalan: html.k-hero-seq) */
+html.k-hero-seq body:not(.hero-go) :is(.site-hero-kicker, .site-hero-index, .site-hero-description, .site-hero-actions, .site-hero-footnote, .site-hero-scroll) { opacity: 0; translate: 0 14px; }
+html.k-hero-seq body:not(.hero-go) .site-hero-moodboard { opacity: 0; scale: .98; }
+html.k-hero-seq body:not(.hero-go) .site-hero-moodboard-frame { translate: 0 26px; }
+html.k-hero-seq body:not(.hero-go) .site-hero-backdrop > img { scale: 1.04; }
+html.k-hero-seq body:not(.hero-go) .hl-in { translate: 0 105%; }
+html.k-hero-seq body:not(.hero-go) :is(.mac-menubar, .nav) { opacity: 0; translate: 0 -12px; }
+.hl { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+.hl-in { display: block; transition: translate .9s var(--ease-reveal) calc(80ms + var(--i, 0) * 70ms); }
+.site-hero-backdrop > img { transition: scale 1.2s var(--ease-reveal); }
+.site-hero-kicker, .site-hero-index { transition: opacity .7s var(--ease-reveal), translate .8s var(--ease-reveal); }
+.site-hero-description { transition: opacity .7s var(--ease-reveal) .16s, translate .8s var(--ease-reveal) .16s; }
+.site-hero-actions { transition: opacity .7s var(--ease-reveal) .23s, translate .8s var(--ease-reveal) .23s; }
+.site-hero-moodboard { transition: opacity .9s var(--ease-reveal) .17s, scale 1s var(--ease-reveal) .17s; }
+.site-hero-moodboard-frame { transition: translate 1s var(--ease-reveal) .17s; }
+.site-hero-footnote, .site-hero-scroll { transition: opacity .7s var(--ease-reveal) .3s, translate .8s var(--ease-reveal) .3s; }
+body.hero-go :is(.mac-menubar, .nav) { opacity: 1; translate: 0 0; transition: opacity .8s .3s,top .35s,padding .35s,border-radius .35s, opacity .7s var(--ease) .14s, translate .8s var(--ease) .14s; }
+body.hero-go .section-rail { opacity: 1; }
+
+/* Reduced motion / Calm: cross-fade 250ms */
+html.k-quick body :is(.hl-in, .site-hero-kicker, .site-hero-index, .site-hero-description, .site-hero-actions, .site-hero-footnote, .site-hero-scroll, .site-hero-moodboard, .site-hero-moodboard-frame, .site-hero-backdrop > img, .mac-menubar, .nav) { translate: none !important; scale: none !important; transition: opacity .25s ease !important; transition-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) { .k-aperture-ring { display: none; } }
+
+/* Mobile / sentuh: ornamen berat dikurangi, tanpa blur dinamis */
+@media (pointer: coarse), (max-width: 760px) {
+  .finale-orbit { display: none; }
+  #intro .scene-svg { animation: none; }
+  #intro .intro-opening, #intro .intro-world, #intro .intro-finale, #intro .opening-landscape, #intro .opening-person { filter: none !important; }
+}
+
+/* Modal & tab: gerak seragam */
+@keyframes kTab { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+[role="tabpanel"]:not([hidden]) { animation: kTab .4s var(--ease) both; }
+#shortcutOverlay.open > *, #shortcutOverlay.is-open > * { animation: kPop .55s cubic-bezier(.34,1.4,.64,1) both; }
+
+
+/* Hero yang sudah dikoreografikan tidak boleh ikut animasi .reveal lama; skip tetap bisa diklik */
+html.k-pre .site-hero .reveal { transition: none !important; }
+#intro .intro-opening, #intro .intro-world, #intro .intro-finale { pointer-events: none; }
+#intro .intro-progress-ui, #intro .intro-skip { z-index: 30; }
 </style>
 
 </head>
@@ -11050,13 +11077,13 @@ document.querySelectorAll('[data-kenz-logo]').forEach(img => img.src = 'data:ima
         }
         if (elapsed >= duration * .70 && !finaleStarted) {
             finaleStarted = true;
-            intro.classList.add('finale-mode');
+            intro.classList.add('finale-mode'); body.classList.add('premount'); preHero();
         }
         if (elapsed >= duration * .885 && !darkFinale) {
             darkFinale = true;
             intro.classList.add('finale-dark');
         }
-        bar.style.width = p + '%';
+        bar.style.transform = 'scaleX(' + Math.min(1, elapsed / duration).toFixed(4) + ')';
         pct.textContent = String(p).padStart(2, '0') + '%';
         status.textContent = messages[Math.min(messages.length - 1, Math.floor(p / 21))];
         if (p >= 100)
@@ -11064,9 +11091,34 @@ document.querySelectorAll('[data-kenz-logo]').forEach(img => img.src = 'data:ima
         else
             requestAnimationFrame(introTick);
     }
-    function finishIntro() { if (hasExited)
-        return; hasExited = true; intro.classList.add('leaving'); requestAnimationFrame(() => { body.classList.add('ready'); body.classList.remove('intro-active'); initReveals(); startAuto(); startParticles(); }); setTimeout(() => { intro.remove(); }, 1750); }
-    $('#skipIntro').addEventListener('click', finishIntro);
+    let introTimers = [], finalized = false, apertureRing = null;
+  function preHero() { document.documentElement.classList.add('k-pre'); $$('.site-hero .reveal').forEach(e => e.classList.add('visible')); }
+  function endPre() { document.documentElement.classList.remove('k-pre'); }
+  const later = (fn, ms) => introTimers.push(setTimeout(fn, ms));
+  function finalize() {
+    if (finalized) return; finalized = true; introTimers.forEach(clearTimeout);
+    intro.style.display = 'none'; intro.remove(); if (apertureRing) apertureRing.remove();
+    endPre(); body.classList.remove('intro-active', 'premount', 'k-wc'); body.classList.add('ready', 'hero-go');
+    initReveals(); startAuto(); startParticles();
+  }
+  function finishIntro(skipped) {
+    if (hasExited) return; hasExited = true;
+    const quick = reducePref || body.classList.contains('calm') || document.hidden;
+    document.documentElement.classList.toggle('k-quick', quick);
+    bar.style.transform = 'scaleX(1)'; pct.textContent = '100%';
+    body.classList.add('premount', 'k-wc'); preHero(); intro.classList.add('finale-dark');
+    if (quick) { intro.classList.add('fadeout'); endPre(); body.classList.add('hero-go'); later(finalize, 300); return; }
+    const skip = skipped === true, iris = skip ? 650 : 950, lead = skip ? 220 : 160;
+    apertureRing = document.createElement('div'); apertureRing.className = 'k-aperture-ring'; apertureRing.setAttribute('aria-hidden', 'true');
+    apertureRing.style.setProperty('--ring-d', (3 * Math.sqrt((innerWidth * innerWidth + innerHeight * innerHeight) / 2)) + 'px'); document.body.appendChild(apertureRing);
+    intro.style.setProperty('--iris', iris + 'ms'); apertureRing.style.setProperty('--iris', iris + 'ms');
+    intro.classList.add(skip ? 'skipping' : 'releasing');
+    later(() => { intro.classList.add('leaving'); apertureRing.classList.add('go'); }, lead);
+    later(() => { endPre(); body.classList.add('hero-go'); }, lead + 100);
+    intro.addEventListener('transitionend', e => { if (e.propertyName === 'clip-path') finalize(); });
+    later(finalize, lead + iris + 200);
+  }
+    $('#skipIntro').addEventListener('click', () => finishIntro(true));
     window.addEventListener('load', () => { let elapsed = performance.now() - start; setTimeout(() => { if (!hasExited)
         finishIntro(); }, Math.max(0, duration - elapsed + 180)); });
     requestAnimationFrame(introTick);
@@ -12547,7 +12599,7 @@ document.querySelectorAll('[data-kenz-logo]').forEach(img => img.src = 'data:ima
     var W = 0, H = 0, tone = 0, toneT = 0, px = .5, py = .5, tx = .5, ty = .5, raf = 0, last = 0;
     var cols = [[255,137,95],[131,200,222],[182,156,232],[255,196,120],[118,213,198]];
     var coarse = matchMedia('(pointer: coarse), (max-width: 760px)');
-    var live = function () { return !document.hidden && !calm() && !coarse.matches; };
+    var live = function () { return !document.hidden && !calm() && !coarse.matches && !document.body.classList.contains('intro-active'); };
     function draw(t) {
       c.clearRect(0, 0, W, H); var k = 1 - .5 * tone;
       for (var i = 0; i < 5; i++) {
@@ -12662,6 +12714,25 @@ document.querySelectorAll('[data-kenz-logo]').forEach(img => img.src = 'data:ima
     addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') tick(760); });
     var lastH = 0; document.addEventListener('pointerover', function (e) { if (!fine || !e.target.closest || !e.target.closest('.pill-link')) return; var n = performance.now(); if (n - lastH > 140) { lastH = n; tick(880); } }, { passive: true });
   });
+})();
+</script>
+<script id="kenz-v34">
+(function () {
+  'use strict';
+  var h = document.querySelector('.site-hero h1');
+  if (h && !h.dataset.hl) {
+    h.dataset.hl = '1';
+    var lines = [[]];
+    Array.prototype.slice.call(h.childNodes).forEach(function (n) { if (n.nodeName === 'BR') lines.push([]); else lines[lines.length - 1].push(n); });
+    h.textContent = '';
+    lines.forEach(function (g, i) {
+      if (!g.length || g.every(function (n) { return n.nodeType === 3 && !n.textContent.trim(); })) return;
+      var l = document.createElement('span'); l.className = 'hl';
+      var s = document.createElement('span'); s.className = 'hl-in'; s.style.setProperty('--i', i);
+      g.forEach(function (n) { s.appendChild(n); }); l.appendChild(s); h.appendChild(l);
+    });
+  }
+  document.documentElement.classList.add('k-hero-seq');
 })();
 </script>
 </body>
